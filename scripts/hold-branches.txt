@@ -1,0 +1,19 @@
+# One block per repo. The repo name is flush left and ends with a colon.
+# label and branches are indented under that name.
+#
+# Both --repo and --branch are optional:
+#   - With no --repo, every repo block in this file is used.
+#   - With no --branch, every branch under the selected repo(s) is used.
+#
+# Branch naming convention:
+#   Hold branch:   <repo_name>/hold/<branch>
+#   Target branch: <repo_name>/target/<branch>
+#
+# Every branch MUST define a nested target: key.
+#
+# Example:
+# example-repo:
+#   label: breaking-change
+#   branches:
+#     - example-repo/hold/example-scenario:
+#         target: example-repo/target/example-scenario

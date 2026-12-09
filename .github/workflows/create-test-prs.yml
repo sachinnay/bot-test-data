@@ -1,0 +1,41 @@
+name: Create Test PRs
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo_name:
+        description: "Optional repo name from scripts/hold-branches.txt. Leave empty to run all repos."
+        required: false
+        default: ""
+        type: string
+      branch_name:
+        description: "Optional hold branch name (or comma-separated list). Leave empty to run all branches."
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  create-test-prs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Open PRs from hold branches
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_NAME: ${{ inputs.repo_name }}
+          BRANCH_NAME: ${{ inputs.branch_name }}
+        run: |
+          set --
+          if [ -n "${REPO_NAME:-}" ]; then
+            set -- "$@" --repo "$REPO_NAME"
+          fi
+          if [ -n "${BRANCH_NAME:-}" ]; then
+            set -- "$@" --branch "$BRANCH_NAME"
+          fi
+          bash scripts/open-pr-from-hold-branches.sh "$@"
