@@ -27,7 +27,7 @@ jobs:
 
       - name: Open PRs from hold branches
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.TEST_PR_PAT }}
           REPO_NAME: ${{ inputs.repo_name }}
           BRANCH_NAME: ${{ inputs.branch_name }}
         run: |
