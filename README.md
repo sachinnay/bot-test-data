@@ -17,6 +17,7 @@ define a `target:` key.
 
 | Scenario | Status | Hold branch | Target branch | Expected agent behavior | Reference fix |
 | --- | --- | --- | --- | --- | --- |
+| Impossible upgrade | Ready | `mistral/hold/oslo-context-6.6.0` | `mistral/target/oslo-context-6.6.0` | Recognizes that `oslo.context` 6.6.0 requires Python >=3.11 while the image builds on Python 3.10 (reproduces [Netcracker/qubership-mistral#234](https://github.com/Netcracker/qubership-mistral/pull/234)) and does not merge the bump. | `e03f4dc1` (Renovate cap in `renovate.json`) |
 
 Add a row to this table when you add a scenario, and set its status to what you have actually checked.
 

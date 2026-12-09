@@ -10,10 +10,9 @@
 #   Target branch: <repo_name>/target/<branch>
 #
 # Every branch MUST define a nested target: key.
-#
-# Example:
-# example-repo:
-#   label: breaking-change
-#   branches:
-#     - example-repo/hold/example-scenario:
-#         target: example-repo/target/example-scenario
+
+mistral:
+  label: breaking-change
+  branches:
+    - mistral/hold/oslo-context-6.6.0:
+        target: mistral/target/oslo-context-6.6.0
